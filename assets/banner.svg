@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="Job-Hunt Assistant for Claude Code">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="380" rx="24" fill="url(#bg)"/>
+  <g opacity="0.08" fill="#fff">
+    <circle cx="1080" cy="70" r="140"/>
+    <circle cx="140" cy="360" r="110"/>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="70" y="120" fill="url(#accent)" font-size="22" font-weight="700" letter-spacing="4">FREE · HONEST · YOU STAY IN CONTROL</text>
+    <text x="70" y="195" fill="#ffffff" font-size="68" font-weight="800">Job-Hunt Assistant</text>
+    <text x="70" y="245" fill="#cbd5e1" font-size="28">Turn Claude Code into your personal job-search co-pilot</text>
+    <g font-size="20" fill="#ffffff" font-weight="600">
+      <rect x="70" y="285" width="190" height="44" rx="22" fill="#ffffff" fill-opacity="0.12"/>
+      <text x="96" y="314">🔍 Find &amp; score</text>
+      <rect x="275" y="285" width="210" height="44" rx="22" fill="#ffffff" fill-opacity="0.12"/>
+      <text x="300" y="314">📄 Tailor resumes</text>
+      <rect x="500" y="285" width="190" height="44" rx="22" fill="#ffffff" fill-opacity="0.12"/>
+      <text x="524" y="314">✅ Yes/No sheet</text>
+      <rect x="705" y="285" width="200" height="44" rx="22" fill="#ffffff" fill-opacity="0.12"/>
+      <text x="729" y="314">✉️ HR drafts</text>
+      <rect x="920" y="285" width="200" height="44" rx="22" fill="#ffffff" fill-opacity="0.12"/>
+      <text x="944" y="314">🛡️ Scam filter</text>
+    </g>
+  </g>
+</svg>

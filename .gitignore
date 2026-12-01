@@ -1,0 +1,18 @@
+# Personal data - never commit
+tracker.csv
+job-hunt-sheet.xlsx
+*.xlsx
+!templates/job-hunt-sheet.xlsx
+*.docx
+*.pdf
+CV/*
+!CV/.gitkeep
+!CV/versions/
+CV/versions/*
+!CV/versions/.gitkeep
+jobs/*
+!jobs/.gitkeep
+reports/*
+!reports/.gitkeep
+.env
+.claude/settings.local.json
