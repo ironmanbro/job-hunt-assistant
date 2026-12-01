@@ -1,0 +1,8 @@
+{
+  "_help": "Copy to companies.json. 'ats' is greenhouse, lever or ashby. 'slug' is the last part of the job board URL: boards.greenhouse.io/<slug>, jobs.lever.co/<slug> or jobs.ashbyhq.com/<slug>. 'careers_url' is the company's own careers page, used to check that it links to that board. Replace these examples with your target employers.",
+  "companies": [
+    {"name": "GitLab", "ats": "greenhouse", "slug": "gitlab", "careers_url": "https://about.gitlab.com/jobs/all-jobs/"},
+    {"name": "Lever Demo", "ats": "lever", "slug": "leverdemo", "careers_url": ""},
+    {"name": "Ashby", "ats": "ashby", "slug": "ashby", "careers_url": "https://www.ashbyhq.com/careers"}
+  ]
+}

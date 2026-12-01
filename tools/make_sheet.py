@@ -57,7 +57,7 @@ jobs = wb.active
 jobs.title = "Jobs"
 header(jobs, [
     ("#", 6), ("Date found", 12), ("Company", 20), ("Role", 24), ("City", 14),
-    ("Work mode", 11), ("Fit score (0-100)", 10), ("Why it fits / gaps", 45),
+    ("Work mode", 11), ("Salary / CTC (as listed)", 18), ("Posted date", 12), ("Last verified", 12), ("Fit score (0-100)", 10), ("Why it fits / gaps", 45),
     ("Link", 30), ("Source", 14), ("Red flags", 22), ("Apply? (Yes/No)", 11), ("Batch #", 9), ("Status", 13),
     ("Resume used", 24), ("Date applied", 12), ("Follow-up date", 12), ("Notes", 30),
 ])
@@ -67,13 +67,13 @@ dropdown(jobs, col(jobs, "Status"),
          "Claude updates this.")
 dropdown(jobs, col(jobs, "Work mode"), ["Onsite", "Hybrid", "Remote"], "Work mode")
 st = col(jobs, "Status")
-highlight(jobs, st, "Applied", DONE_FILL, "R")
-highlight(jobs, st, "Interview", YES_FILL, "R")
-highlight(jobs, st, "Offer", YES_FILL, "R")
-highlight(jobs, st, "Skipped", NO_FILL, "R")
-highlight(jobs, st, "Rejected", NO_FILL, "R")
-highlight(jobs, col(jobs, "Apply? (Yes/No)"), "Yes", YES_FILL, "R")
-jobs.append([1, "2026-01-05", "Example Corp", "Data Analyst", "Mumbai", "Hybrid", 78,
+highlight(jobs, st, "Applied", DONE_FILL, "U")
+highlight(jobs, st, "Interview", YES_FILL, "U")
+highlight(jobs, st, "Offer", YES_FILL, "U")
+highlight(jobs, st, "Skipped", NO_FILL, "U")
+highlight(jobs, st, "Rejected", NO_FILL, "U")
+highlight(jobs, col(jobs, "Apply? (Yes/No)"), "Yes", YES_FILL, "U")
+jobs.append([1, "2026-01-05", "Example Corp", "Data Analyst", "Mumbai", "Hybrid", "", "2026-01-03", "2026-01-05", 78,
              "Has SQL, Excel, Power BI. Gap: wants 3 yrs, you have 2.",
              "https://example.com/jobs/123", "Company site", "None found", "", "", "Found", "", "", "",
              "SAMPLE ROW - delete before use"])

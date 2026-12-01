@@ -22,6 +22,8 @@
 - Companies to avoid: Current employer's group companies
 
 ## Experience
+Total: 2.5 years, including the internship.
+
 ### Junior Data Analyst, Rangoli Retail Pvt Ltd (Jul 2023 – present)
 - Built weekly sales dashboards in Power BI for 40+ stores (source: appraisal 2024)
 - Automated a manual Excel stock report with SQL + Python, cutting it from 6 hours to 45 minutes per week (source: manager email)

@@ -1,0 +1,59 @@
+# One term per line. Matching is literal. Add terms for your own field.
+# Data and technology
+SQL
+Python
+R
+Java
+JavaScript
+C++
+Excel
+VBA
+Power BI
+Tableau
+Power Query
+PostgreSQL
+MySQL
+AWS
+Azure
+Git
+Machine Learning
+Statistics
+Data Visualization
+ETL
+# Finance
+Financial Modeling
+Valuation
+Accounting
+Reconciliation
+Risk Management
+Compliance
+Audit
+KYC
+AML
+Treasury
+Custody
+Financial Reporting
+FP&A
+SAP
+Bloomberg
+# Consulting, operations and general
+Stakeholder Management
+Project Management
+Process Improvement
+Business Analysis
+Market Research
+Strategy
+Operations
+Supply Chain
+Vendor Management
+Client Management
+Agile
+Scrum
+JIRA
+CRM
+Salesforce
+Marketing
+SEO
+Communication
+Leadership
+Presentation

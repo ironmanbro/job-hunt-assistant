@@ -10,7 +10,7 @@ Mark **Yes** in the Jobs tab and/or the HR Contacts tab first.
 Prepare a batch from my Yes rows (at most 10 jobs and 10 HR emails).
 For each item: re-open the listing, run the scam check, tailor the resume
 from profile.md, and write out the form answers and the exact email text.
-Save everything in reports/batch-[N].md, set Batch # and Status "In batch"
+Re-check each listing is still open. Save everything in reports/batch-[N].md, set Batch # and Status "In batch"
 in the sheet, and show me a summary table. Submit and send nothing yet.
 ```
 

@@ -15,4 +15,6 @@ jobs/*
 reports/*
 !reports/.gitkeep
 .env
+companies.json
+__pycache__/
 .claude/settings.local.json

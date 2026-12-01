@@ -54,6 +54,23 @@ The user can approve many items at once, but only through a batch file.
 
 - `reports/`: daily and weekly reports (`YYYY-MM-DD-*.md`) and batch files (`batch-N.md`).
 
+## Job discovery (prompt 11)
+
+- Prefer official career pages. `python tools/discover.py` reads the company boards listed in `companies.json`.
+- `company_check = unverified` means the link between the careers page and the job board wasn't confirmed, not that the job is fake. Check it by hand before applying.
+- Fill `Posted date` and `Salary / CTC` only with what the listing states. Leave blank if absent. Never estimate.
+- Before preparing or applying to any job, re-open the listing and update `Last verified`. If it's gone, set `Skipped` and note "expired".
+- A feed that failed to load says nothing about whether its jobs are open.
+- Merged duplicates keep their other links. If two merged links look like different openings, split them.
+
+## Resume checks (prompt 12)
+
+- Run `python tools/resume_check.py check <resume> --jd <jd.txt>` on every tailored resume.
+- Call it a **compatibility check**. Never turn it into a percentage "ATS score" or imply an employer will see the same result.
+- Add a missing term only if `profile.md` supports it. Report real gaps as gaps.
+- Confirm every number the tool can't find in `profile.md`.
+- After the user submits or sends, record the exact file: `python tools/resume_check.py log <file> --company "..." --role "..."`.
+
 ## Tracker statuses
 
 `Found` → `Preparing` → `Ready to submit` / `In batch` → `Applied` (or `Needs you`) → `Interview` → `Offer` / `Rejected` / `Withdrawn` / `Skipped`

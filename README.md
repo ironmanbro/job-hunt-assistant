@@ -65,6 +65,8 @@ Job hunting is a second full-time job. You search five portals, read 50 listings
 | 🎤 | **Interview coach** | Builds questions from the real job description, quizzes you and gives feedback on your answers. |
 | 📊 | **Weekly report** | Applied, replies, interviews, response rate and what to improve next week. |
 | ⚡ | **Batch approval** | Review one batch file, type *"Approve batch 3"*, and Claude submits the applications and sends the HR emails in that batch. No clicking through each one. |
+| 🏢 | **Company-first discovery** | Checks your target employers' Greenhouse, Lever and Ashby boards, removes duplicates and flags expired jobs ([limits](prompts/11-company-discovery.md)) |
+| 🧪 | **Resume compatibility check** | Layout risks, job-description terms, genuine gaps, unverified numbers and a record of which version went where. **Not an ATS score** |
 | ⏰ | **Daily search** *(optional)* | A morning scheduled task that adds up to 10 fresh matches to your sheet. |
 
 ---
@@ -152,6 +154,10 @@ Then choose your speed:
 | 08 | [Process Yes jobs](prompts/08-process-yes-jobs.md) | After you mark jobs Yes |
 | 09 | [Email Yes HR contacts](prompts/09-email-hr-drafts.md) | After you mark HR contacts Yes |
 | 10 | [⚡ Batch approval](prompts/10-batch-approval.md) | Approve once, then Claude applies and emails |
+| 11 | [Company-first discovery](prompts/11-company-discovery.md) | Check target employers directly |
+| 12 | [Resume intelligence](prompts/12-resume-check.md) | Before you submit a tailored resume |
+
+> Prompts 11 and 12 use two small Python scripts in `tools/` (Python 3.10+, free). The rest of the kit works without Python. Run the tests with `python -m unittest discover -s tests`.
 
 ---
 
@@ -202,6 +208,7 @@ All the rules live in [`CLAUDE.md`](CLAUDE.md). Read them, and change them if yo
 | ✅ [Claude Code](https://claude.com/claude-code) on an eligible Claude plan | 🌐 Chrome + the Claude in Chrome extension (for browser tasks) |
 | ✅ Your resume | 📊 Google Sheets (to use the sheet online) |
 | ✅ Your LinkedIn link | 📧 Gmail (for HR email drafts) |
+| | 🐍 Python 3.10+ (for discovery and resume checks) |
 
 **No paid scrapers, email finders or auto-apply bots.** Every run uses your Claude plan's normal usage limits.
 
