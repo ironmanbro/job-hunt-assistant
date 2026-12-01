@@ -12,7 +12,7 @@
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-purple.svg)](CONTRIBUTING.md)
 
 ### Stop job-hunting in 20 browser tabs.
-**Claude finds the jobs, scores them, tailors your resume, applies and emails HR.<br>You pick ✅ Yes or ❌ No, then approve the batch once.**
+**Claude finds the jobs, scores them, tailors your resume and prepares your applications and HR emails.<br>You review, then click Submit and Send.**
 
 [**🚀 Get started**](#-get-started-in-3-minutes) · [**👀 See an example**](examples/priya/) · [**🛡️ Scam checklist**](docs/scam-checklist.md) · [**❓ FAQ**](#-faq)
 
@@ -44,7 +44,7 @@ Job hunting is a second full-time job. You search five portals, read 50 listings
 - A **tailored resume** for every job, using only true facts
 - One **Yes/No sheet** that tracks everything
 - **Duplicate detection** built in
-- **Follow-up reminders** after 7 days
+- A **list of follow-ups due**, 7 days after you apply
 - Every job **scam-checked** automatically
 
 </td>
@@ -64,7 +64,9 @@ Job hunting is a second full-time job. You search five portals, read 50 listings
 | 🛡️ | **Scam filter** | Checks every job against 10 red flags, such as fees, WhatsApp-only "HR" and requests for Aadhaar or PAN. |
 | 🎤 | **Interview coach** | Builds questions from the real job description, quizzes you and gives feedback on your answers. |
 | 📊 | **Weekly report** | Applied, replies, interviews, response rate and what to improve next week. |
-| ⚡ | **Batch approval** | Review one batch file, type *"Approve batch 3"*, and Claude submits the applications and sends the HR emails in that batch. No clicking through each one. |
+| ⚡ | **Execution mode** *(optional, off by default)* | Switch it on yourself, approve a batch file, and Claude may submit and send those exact items where the site allows |
+| 🧭 | **Application insights** | Responses and interviews by role, company, source and resume version, recurring skill gaps and pay comparison, with sample sizes |
+| 🔒 | **Privacy tools** | Scan for sensitive data, export or delete your files ([data flow](docs/privacy.md)) |
 | 🏢 | **Company-first discovery** | Checks your target employers' Greenhouse, Lever and Ashby boards, removes duplicates and flags expired jobs ([limits](prompts/11-company-discovery.md)) |
 | 🧪 | **Resume compatibility check** | Layout risks, job-description terms, genuine gaps, unverified numbers and a record of which version went where. **Not an ATS score** |
 | ⏰ | **Daily search** *(optional)* | A morning scheduled task that adds up to 10 fresh matches to your sheet. |
@@ -78,16 +80,16 @@ flowchart LR
     A[📄 Your resume] --> B[🧠 Master profile<br/>verified facts only]
     B --> C[🔍 Claude finds jobs<br/>+ fit score + scam check]
     C --> D{✅ You pick<br/>Yes / No}
-    D -- Yes --> E[📦 Batch file<br/>resumes + answers + exact emails]
-    E --> F{👀 You review<br/>Approve batch?}
-    F -- Approve --> G[⚡ Claude applies<br/>+ sends HR emails]
-    F -- Edit / remove --> E
-    G -- Login / CAPTCHA / surprise --> H[🙋 Needs you]
+    D -- Yes --> E[📄 Tailored resume<br/>+ form answers + email text]
+    E --> F[👆 YOU click Submit / Send]
+    E -. optional execution mode<br/>+ approved batch .-> G[⚡ Claude submits / sends<br/>where the site allows]
+    G -- CAPTCHA / login / surprise --> H[🙋 Needs you]
     D -- No --> I[🗑️ Skipped]
-    G --> J[📊 Tracker + follow-up reminder]
+    F --> J[📊 Tracker + insights]
+    G --> J
 ```
 
-> **The golden rule:** nothing is submitted or sent until **you have seen it**. Approve items one by one, or approve a whole batch with one message. It's your choice.
+> **The golden rule:** the kit is **prepare-only by default**. Claude prepares; you click Submit and Send.
 
 ---
 
@@ -120,7 +122,7 @@ Your whole job hunt lives in one file: [`templates/job-hunt-sheet.xlsx`](templat
 
 | # | Company | Role | Fit | Why it fits / gaps | Red flags | **Apply?** | Status |
 |:-:|---|---|:-:|---|---|:-:|---|
-| 1 | Finlytics | Data Analyst | **81** | SQL ✅ Power BI ✅ Fintech ❌ | None | ✅ **Yes** | Applied |
+| 1 | Finlytics | Data Analyst | **81** | SQL ✅ Power BI ✅ Fintech ❌ | None | ✅ **Yes** | Submitted |
 | 2 | QuickHire | "WFH Analyst" | — | — | 🚩 Fee, WhatsApp-only HR | ❌ **No** | Skipped |
 
 **👤 HR Contacts tab**
@@ -135,8 +137,8 @@ Then choose your speed:
 
 | Mode | You say | What happens |
 |---|---|---|
-| 🐢 **Careful** | "Process my Yes jobs" ([08](prompts/08-process-yes-jobs.md)) / "Draft emails for my Yes HR contacts" ([09](prompts/09-email-hr-drafts.md)) | Claude prepares each one, and you click Submit or Send yourself |
-| ⚡ **Batch** | "Prepare a batch", then **"Approve batch 3"** ([10](prompts/10-batch-approval.md)) | You review one file, and Claude submits and sends everything in it |
+| 🛡️ **Prepare-only** (default) | "Process my Yes jobs" ([08](prompts/08-process-yes-jobs.md)) / "Draft emails for my Yes HR contacts" ([09](prompts/09-email-hr-drafts.md)) | Claude prepares each one, and you click Submit or Send yourself |
+| ⚡ **Execution** (you switch it on) | "Prepare a batch", then "Approve batch 3" ([10](prompts/10-batch-approval.md)) | Claude may submit and send exactly that batch, within daily caps. **Never past a CAPTCHA, login or other site security** |
 
 ---
 
@@ -153,7 +155,7 @@ Then choose your speed:
 | 07 | [Daily search](prompts/07-daily-search.md) | Automate the morning search |
 | 08 | [Process Yes jobs](prompts/08-process-yes-jobs.md) | After you mark jobs Yes |
 | 09 | [Email Yes HR contacts](prompts/09-email-hr-drafts.md) | After you mark HR contacts Yes |
-| 10 | [⚡ Batch approval](prompts/10-batch-approval.md) | Approve once, then Claude applies and emails |
+| 10 | [Execution mode](prompts/10-batch-approval.md) | Optional. Only after you switch it on |
 | 11 | [Company-first discovery](prompts/11-company-discovery.md) | Check target employers directly |
 | 12 | [Resume intelligence](prompts/12-resume-check.md) | Before you submit a tailored resume |
 
@@ -184,6 +186,22 @@ The [`examples/priya/`](examples/priya/) folder follows **Priya**, a fictional d
 
 ---
 
+## 📊 Track and learn
+
+`Discovered → Verified → Fit assessed → Approved → Resume tailored → Submitted → Recruiter contacted → Interview scheduled → Interview completed → Offer / Rejected / Withdrawn`
+
+The sheet holds jobs, a recruiter contact list, interview rounds and an activity history. `python tools/insights.py` summarises what's getting responses and lists upcoming interviews and due follow-ups. Try it on fictional data:
+
+```text
+python tools/insights.py examples/sample-data/job-hunt-sheet.xlsx
+```
+
+It reports counts with sample sizes. Small groups get no rate, and a pattern doesn't prove a cause.
+
+**Help:** [Troubleshooting](docs/troubleshooting.md) · [Privacy and data flow](docs/privacy.md) · [Changelog](CHANGELOG.md) · `python tools/doctor.py`
+
+---
+
 ## 🛡️ Safety first: what Claude will never do
 
 <table>
@@ -191,7 +209,8 @@ The [`examples/priya/`](examples/priya/) folder follows **Priya**, a fictional d
 <tr><td>👤</td><td>Create accounts in your name</td></tr>
 <tr><td>🤥</td><td><b>Invent</b> skills, numbers, dates or grades</td></tr>
 <tr><td>📝</td><td>Take tests or assessments for you</td></tr>
-<tr><td>📤</td><td><b>Submit or send anything you haven't seen</b>. Every application and email is approved one by one or in a batch</td></tr>
+<tr><td>📤</td><td><b>Submit or send anything by default</b>. That needs execution mode, switched on by you, plus an approved batch</td></tr>
+<tr><td>🧱</td><td>Get past a <b>CAPTCHA, login or any site security control</b>, even with an approval</td></tr>
 <tr><td>🚦</td><td>Go over <b>10 applications or 10 emails a day</b>, or email the same HR twice in a week</td></tr>
 <tr><td>🕵️</td><td>Guess email addresses or scrape private data</td></tr>
 <tr><td>💸</td><td>Use paid tools, credits or subscriptions</td></tr>
@@ -219,13 +238,13 @@ All the rules live in [`CLAUDE.md`](CLAUDE.md). Read them, and change them if yo
 <details>
 <summary><b>Can it apply to jobs and email HR automatically?</b></summary>
 <br>
-Yes, with <b>batch approval</b>. Claude prepares a batch file with every resume, form answer and exact email. You review it and type <i>"Approve batch N"</i>, and Claude submits and sends exactly those items. It won't send anything you haven't seen, and it never runs on a blanket "do whatever" permission. It stops on any login, CAPTCHA, test or surprise question and hands that item back to you. Some sites block automated submission, and your Claude app may still show a confirmation for some actions. In those cases you click the button yourself.
+<b>Not by default.</b> There's an optional <a href="prompts/10-batch-approval.md">execution mode</a>: you set <code>"execution_mode": true</code> yourself, review a batch file and type <i>"Approve batch N"</i>. Claude may then submit and send exactly those items where the site allows it. It never gets past a CAPTCHA, login or other security control. Many sites restrict automation, your Claude app may still ask you to confirm, and these limits are instructions, not a technical lock. This mode hasn't been tested end to end on real job sites.
 </details>
 
 <details>
 <summary><b>Can it find any HR's email address?</b></summary>
 <br>
-Only emails that are <i>published</i>, for example on a careers page or in a job post. It never guesses addresses like firstname@company.com, and it saves the source link for every email. Often there's no public email, so apply through the portal.
+Only emails that are <i>published</i>, for example on a careers page or in a job post. It never guesses addresses like a first name plus the company domain, and it saves the source link for every email. Often there's no public email, so apply through the portal.
 </details>
 
 <details>

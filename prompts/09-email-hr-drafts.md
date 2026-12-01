@@ -1,6 +1,6 @@
-# 9. Draft emails to my "Yes" HR contacts
+# 9. Draft emails to my "Yes" HR contacts (prepare-only)
 
-First mark **Yes** in the `Email them? (Yes/No)` column of the **HR Contacts** tab. Gmail must be signed in, by you, in the Chrome profile Claude uses.
+First mark **Yes** in the `Email them? (Yes/No)` column of the **HR Contacts** tab. For Gmail drafts, set `"allow_gmail": true` in `config.json` and sign in yourself in the Chrome profile Claude uses. Without it, Claude saves the drafts as files for you to copy.
 
 ```text
 Read the HR Contacts tab. List every row where Email them = Yes and

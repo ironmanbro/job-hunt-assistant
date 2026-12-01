@@ -16,5 +16,10 @@ reports/*
 !reports/.gitkeep
 .env
 companies.json
+config.json
+backups/
+exports/
+.venv/
+!examples/sample-data/job-hunt-sheet.xlsx
 __pycache__/
 .claude/settings.local.json

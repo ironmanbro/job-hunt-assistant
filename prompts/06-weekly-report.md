@@ -1,8 +1,11 @@
-# 6. Weekly report
+# 6. Weekly report and insights
 
 ```text
-Write reports/[YYYY-MM-DD]-weekly.md from the Jobs and HR Contacts tabs: jobs found, approved,
-applied, response rate, interviews, average fit score of applied vs
-responded jobs, overdue follow-ups (with draft messages - send nothing),
-and 3 suggestions to improve next week.
+Run: python tools/insights.py --out reports/[YYYY-MM-DD]-weekly.md
+Then explain it in plain words: which role types, companies, sources and resume
+versions have led to responses and interviews, which skills keep coming up as
+missing, and what the pay comparison shows. Give each number with its sample
+size. Don't draw conclusions from groups marked "too few", and don't claim
+anything caused anything. List interviews coming up and overdue follow-ups
+(draft the messages, send nothing). Suggest 3 things to try next week.
 ```

@@ -1,49 +1,44 @@
-# 10. Batch approval: approve once, Claude submits and sends
+# 10. Execution mode: batch approval (off by default)
 
-The fastest mode. Claude prepares everything, you review **one batch file**, type **"Approve batch N"**, and Claude submits the applications and sends the HR emails in that batch without asking again.
+By default the kit is **prepare-only**: you click every Submit and Send. This optional mode lets Claude submit and send the exact items you approve.
 
-## Step 1: Prepare the batch
+**Before you switch it on:** many job sites, including LinkedIn, restrict automated use, and your account could be limited. A submission or email can't be taken back.
 
-Mark **Yes** in the Jobs tab and/or the HR Contacts tab first.
+## Switch it on (you do this, not Claude)
+
+1. Copy `config.example.json` to `config.json`.
+2. Set `"execution_mode": true`. For emails, also set `"allow_gmail": true`. For websites, set `"allow_browser": true`.
+3. Check with `python tools/doctor.py`.
+
+Set `execution_mode` back to `false` at any time.
+
+## Step 1: Prepare
 
 ```text
-Prepare a batch from my Yes rows (at most 10 jobs and 10 HR emails).
-For each item: re-open the listing, run the scam check, tailor the resume
-from profile.md, and write out the form answers and the exact email text.
-Re-check each listing is still open. Save everything in reports/batch-[N].md, set Batch # and Status "In batch"
-in the sheet, and show me a summary table. Submit and send nothing yet.
+Prepare a batch from my Yes rows. Re-check each listing is open and run the
+scam check. For each item, say whether the site allows automated submission
+and how you checked. Save resumes, form answers and exact email texts in
+reports/batch-[N].md. Submit and send nothing yet.
 ```
 
-## Step 2: Review and approve
+## Step 2: Review
 
-Open `reports/batch-[N].md`. It lists, for every item:
-- the job link, the resume file and every form answer
-- the HR email address, where it was found, the subject, the **exact body** and the attachment
-
-To remove an item, say "Remove item 3 from batch N". When it all looks right, type:
+Read `reports/batch-[N].md`: every job link, resume, form answer, recipient, source of the address, subject, body and attachment. To drop one, say "Remove item 3 from batch N". Then type:
 
 ```text
 Approve batch [N]
 ```
 
-## Step 3: Claude runs it
+## Step 3: Run
 
 ```text
-Run approved batch [N] exactly as written in reports/batch-[N].md.
+Run approved batch [N] exactly as written.
 ```
 
-Claude:
-- submits each application and sends each email **exactly as approved**
-- **does not change** any text, recipient or attachment. If anything differs from the batch file, it skips that item
-- marks an item **Needs you** and moves on if it hits a login, CAPTCHA, OTP, unexpected question, assessment or red flag
-- logs the date, the status and the sent-text file in the sheet
-- finishes with a report of what was sent, what was submitted and what needs you
+Claude submits and sends only those items, unchanged, within your daily caps, and records each one before starting the next.
 
-## Built-in limits (in CLAUDE.md)
-- At most **10 applications and 10 emails per day**
-- Only **published** hiring emails. No guessed addresses
-- Only **one email per HR contact** every 7 days
-- An approval covers **only that batch**. It never covers future jobs or emails
+## What approval never covers
 
-> [!NOTE]
-> Depending on your Claude app and permission settings, Claude may still show a confirmation before some sends or submits. Some job sites also block automated submission. In those cases click the button yourself. The batch file tells you exactly what to submit.
+**An approval is not permission to get around a site's security.** At a CAPTCHA, login, OTP, assessment, rate limit, block, unexpected question or site rule against automation, Claude stops that item and marks it `Needs you`. It doesn't retry or work around it.
+
+Your Claude app may also ask for its own confirmation before sending or submitting. These limits are instructions Claude follows, **not a technical lock**. Watch the run.

@@ -1,0 +1,12 @@
+{
+  "_help": "Copy to config.json and edit it yourself. Claude must never change execution_mode, allow_gmail or allow_browser. Only the JSON value true switches something on.",
+  "execution_mode": false,
+  "allow_gmail": false,
+  "allow_browser": false,
+  "max_applications_per_day": 10,
+  "max_emails_per_day": 10,
+  "country": "IN",
+  "currency": "INR",
+  "pay_unit": "LPA",
+  "follow_up_days": 7
+}
